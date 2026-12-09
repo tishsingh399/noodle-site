@@ -128,6 +128,20 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid 
 .pills li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--panel)}
 @media(max-width:820px){.feat{grid-template-columns:1fr}.card.big{grid-row:auto}}
 .key.stack{flex-direction:column;align-items:flex-start;gap:12px}
+.sketch-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.sketch-wrap{grid-template-columns:1fr}}
+.sketch-copy{color:var(--muted);max-width:46ch;margin:18px 0 0}
+.sketch{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;color:var(--ink)}
+.sketch-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sketch-bar i{width:22px;height:var(--w);border-radius:9px;background:var(--ink);transform:rotate(-35deg)}
+.sketch-bar i.on{transform:rotate(-50deg) translateY(-2px)}
+.sketch-bar b{width:1px;height:20px;background:var(--line)}
+.sketch-bar u{width:14px;height:14px;border-radius:50%}
+.sketch svg{display:block;width:100%;height:auto}
+.sketch path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--ease) calc(var(--i) * .3s)}
+.sketch.wait:not(.in) path{stroke-dashoffset:1}
+.sketch figcaption{padding:0 16px 14px;font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.sketch path{transition:none}.sketch.wait:not(.in) path{stroke-dashoffset:0}}
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:28px}
 .key{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 h2{font:500 clamp(32px,4.4vw,56px)/1.05 var(--sans);letter-spacing:-.035em;margin:0;text-wrap:balance}
@@ -149,7 +163,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:
 <a class="skip" href="#why">Skip to content</a>
 <header class="nav">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="20" height="14" viewBox="138 76 133 88"><path d="M140.5 131C152.5 131 149.5 79 172.5 79C195.5 79 192.5 135 204.5 135C216.5 135 213.5 79 236.5 79C259.5 79 256.5 131 268.5 131V157C245.5 157 248.5 105 236.5 105C224.5 105 227.5 161 204.5 161C181.5 161 184.5 105 172.5 105C160.5 105 163.5 157 140.5 157V131Z" fill="#c6f432"/></svg></span>Noodle</a>
-  <nav class="links" aria-label="Main"><a class="l" href="#why">Why</a><a class="l" href="#how">How it works</a><a class="l" href="#more">Features</a><a class="l" href="#keys">Shortcuts</a>
+  <nav class="links" aria-label="Main"><a class="l" href="#why">Why</a><a class="l" href="#how">How it works</a><a class="l" href="#draw">Drawing</a><a class="l" href="#more">Features</a><a class="l" href="#keys">Shortcuts</a>
   <a class="btn" href="https://tishsingh399.github.io/noodle/">Try Noodle</a></nav>
 </header>
 
@@ -198,6 +212,27 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:
     </ol></div>
   </div>
 </section>
+
+<section class="band" id="draw" aria-labelledby="drawT"><div class="wrap sketch-wrap">
+  <div>
+    <p class="eyebrow">New · Drawing</p><h2 id="drawT">Draw right in your notes.</h2>
+    <p class="sketch-copy">Type <span class="kbd">/draw</span> for a sketch area inside any note. A pen, a felt-tip, a highlighter that sits under the ink like it does on paper, and an eraser, in five colours. Mouse, finger or stylus. <span class="kbd">⌘ Z</span> takes back a stroke.</p>
+    <p class="sketch-copy">Drawings are saved as strokes, not pictures, so they stay sharp at any size, come along in backups and export to Markdown as SVG.</p>
+  </div>
+  <figure class="sketch wait">
+    <div class="sketch-bar" aria-hidden="true"><i style="--w:2px"></i><i style="--w:6px" class="on"></i><i style="--w:12px;opacity:.4"></i><b></b><u style="background:var(--ink)"></u><u style="background:#e5484d"></u><u style="background:#3e8ef7"></u><u style="background:#30a46c"></u><u style="background:#f5c400"></u></div>
+    <svg viewBox="0 0 672 320" role="img" aria-label="A sketch of the Noodle squiggle in felt-tip, underlined with yellow highlighter, with the second hump circled in red pen and an arrow pointing at it.">
+<path class="ink-highlighter" style="--i:0" d="M70 236Q81 238 87 238.5Q93 239 98.5 240Q104 241 110 241.5Q116 242 121.5 242Q127 242 132.5 242Q138 242 144 241.5Q150 241 155.5 240.5Q161 240 166.5 239Q172 238 178 237Q184 236 189.5 235Q195 234 201 233.5Q207 233 212.5 232Q218 231 223.5 230.5Q229 230 235 230Q241 230 246.5 230Q252 230 257.5 230.5Q263 231 269 231.5Q275 232 280.5 233Q286 234 292 235Q298 236 303.5 236.5Q309 237 314.5 238Q320 239 326 240Q332 241 337.5 241.5Q343 242 348.5 242Q354 242 360 242Q366 242 371.5 241.5Q377 241 383 240.5Q389 240 394.5 239L400 238" stroke="#f5c400" stroke-width="20" stroke-opacity="0.38" pathLength="1"/>
+<path class="ink-felt" style="--i:1" d="M80 160Q84 152 86 148Q88 144 89.5 140Q91 136 93 132Q95 128 97 124.5Q99 121 101 118Q103 115 105 112.5Q107 110 108.5 108Q110 106 112 104Q114 102 116 101Q118 100 120 99Q122 98 124 98Q126 98 127.5 98Q129 98 131 99Q133 100 135 101Q137 102 139 103.5Q141 105 143 107Q145 109 146.5 111Q148 113 150 115.5Q152 118 154 121Q156 124 158 126.5Q160 129 162 132Q164 135 165.5 138Q167 141 169 144Q171 147 173 149.5Q175 152 177 155Q179 158 181 161Q183 164 184.5 166.5Q186 169 188 171.5Q190 174 192 176Q194 178 196 180.5Q198 183 200 185Q202 187 203.5 188.5Q205 190 207 191.5Q209 193 211 194.5Q213 196 215 197Q217 198 219 199Q221 200 222.5 201Q224 202 226 202.5Q228 203 230 203Q232 203 234 203Q236 203 237.5 202.5Q239 202 241 201.5Q243 201 245 200Q247 199 249 198Q251 197 253 195.5Q255 194 256.5 192Q258 190 260 188Q262 186 264 184Q266 182 268 179Q270 176 272 173.5Q274 171 275.5 167.5Q277 164 279 161Q281 158 283 154.5Q285 151 287 147.5Q289 144 291 140.5Q293 137 294.5 133.5Q296 130 298 126.5Q300 123 302 120Q304 117 306 114Q308 111 310 108.5Q312 106 313.5 103.5Q315 101 317 99Q319 97 321 95.5Q323 94 325 93Q327 92 329 91.5Q331 91 332.5 91.5Q334 92 336 92.5Q338 93 340 94Q342 95 344 97Q346 99 348 101Q350 103 351.5 105.5Q353 108 355 111Q357 114 359 117.5Q361 121 363 124.5Q365 128 367 132Q369 136 370.5 140Q372 144 374 148Q376 152 378 156L380 160" stroke="currentColor" stroke-width="7" stroke-opacity="0.88" pathLength="1"/>
+<path class="ink-pen" style="--i:2" d="M368 60Q375 63 378 65.5Q381 68 383.5 70.5Q386 73 388.5 76Q391 79 392.5 82Q394 85 395 88Q396 91 396.5 94Q397 97 397 100.5Q397 104 396.5 107Q396 110 394.5 113Q393 116 391.5 119Q390 122 388 125Q386 128 383 130.5Q380 133 377 135Q374 137 370.5 139Q367 141 363.5 142.5Q360 144 356 145Q352 146 348 146.5Q344 147 340 147.5Q336 148 331.5 148Q327 148 323 147Q319 146 315 145Q311 144 307.5 142.5Q304 141 300.5 139.5Q297 138 294 136Q291 134 288 131.5Q285 129 283 126Q281 123 279 120Q277 117 276 114Q275 111 274 108Q273 105 273 101.5Q273 98 273.5 95Q274 92 275 89Q276 86 277.5 83Q279 80 281 77Q283 74 285.5 71.5Q288 69 291 66.5Q294 64 297 62Q300 60 304 58.5Q308 57 311.5 56Q315 55 319 54Q323 53 327.5 52.5Q332 52 336 52Q340 52 344 52.5Q348 53 352 54Q356 55 360 56.5Q364 58 367.5 59.5Q371 61 374 63Q377 65 380 67.5L383 70" stroke="#e5484d" stroke-width="2.5" stroke-opacity="1" pathLength="1"/>
+<path class="ink-pen" style="--i:3" d="M490 190Q486 187 483.5 185Q481 183 479 181.5Q477 180 474.5 178.5Q472 177 470 175.5Q468 174 465.5 172Q463 170 461 168.5Q459 167 456.5 165.5Q454 164 452 162.5Q450 161 447.5 159Q445 157 443 155.5Q441 154 438.5 152.5Q436 151 434 149.5Q432 148 429.5 146Q427 144 425 142.5Q423 141 420.5 139.5Q418 138 416 136.5Q414 135 411.5 133Q409 131 407 129.5L405 128" stroke="#e5484d" stroke-width="2.5" stroke-opacity="1" pathLength="1"/>
+<path class="ink-pen" style="--i:4" d="M405 128Q409 128 411.5 128Q414 128 416 127.5Q418 127 420.5 127Q423 127 425 127L427 127" stroke="#e5484d" stroke-width="2.5" stroke-opacity="1" pathLength="1"/>
+<path class="ink-pen" style="--i:5" d="M405 128Q406 132 406.5 134.5Q407 137 407 139Q407 141 407.5 143.5Q408 146 408.5 148L409 150" stroke="#e5484d" stroke-width="2.5" stroke-opacity="1" pathLength="1"/>
+<path class="ink-felt" style="--i:6" d="M520 250Q523 257 525 259.5Q527 262 528.5 263Q530 264 532 263Q534 262 535.5 259.5Q537 257 539 253.5Q541 250 542.5 246.5Q544 243 546 240.5Q548 238 549.5 237Q551 236 553 237Q555 238 556.5 240.5Q558 243 560 246.5Q562 250 563.5 253.5Q565 257 567 259.5Q569 262 570.5 263Q572 264 574 263Q576 262 577.5 259.5Q579 257 581 253.5Q583 250 584.5 246.5Q586 243 588 240.5Q590 238 591.5 237Q593 236 595 237Q597 238 598.5 240L600 242" stroke="#3e8ef7" stroke-width="7" stroke-opacity="0.88" pathLength="1"/>
+    </svg>
+    <figcaption>Keep the second hump lower. Feels friendlier.</figcaption>
+  </figure>
+</div></section>
 
 <section class="band" id="more" aria-labelledby="moreT"><div class="wrap">
   <p class="eyebrow">Everything else</p><h2 id="moreT">Bring your notes. Leave with them too.</h2>
@@ -315,6 +350,10 @@ if(window.Lenis&&!reduce){const lenis=new Lenis({duration:1.1,easing:t=>Math.min
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t);t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}))}
 all();
 }
+</script>
+<script>
+// Draw the sketch stroke by stroke when it scrolls into view.
+{const f=document.querySelector('.sketch');if('IntersectionObserver'in window){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){f.classList.add('in');o.disconnect()}},{threshold:.4}).observe(f)}else f.classList.add('in')}
 </script>
 </body>
 </html>
